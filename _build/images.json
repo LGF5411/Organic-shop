@@ -1,0 +1,883 @@
+{
+"hero": {
+"gingerbread": {
+"ar": 1.0007,
+"layers": [
+{
+"f": "img/h/gingerbread-0.webp",
+"x": 24.733,
+"y": 27.952,
+"w": 56.533,
+"h": 67.445,
+"cx": 0.024,
+"cy": 0.139,
+"share": 0.581,
+"main": true
+},
+{
+"f": "img/h/gingerbread-1.webp",
+"x": 42.2,
+"y": 2.402,
+"w": 22.467,
+"h": 22.682,
+"cx": 0.034,
+"cy": -0.363,
+"share": 0.094,
+"main": false
+},
+{
+"f": "img/h/gingerbread-2.webp",
+"x": 68.867,
+"y": 15.944,
+"w": 22.0,
+"h": 22.949,
+"cx": 0.299,
+"cy": -0.226,
+"share": 0.094,
+"main": false
+},
+{
+"f": "img/h/gingerbread-3.webp",
+"x": 13.8,
+"y": 11.074,
+"w": 27.2,
+"h": 27.952,
+"cx": -0.238,
+"cy": -0.25,
+"share": 0.088,
+"main": false
+},
+{
+"f": "img/h/gingerbread-4.webp",
+"x": 11.067,
+"y": 50.033,
+"w": 22.467,
+"h": 20.814,
+"cx": -0.288,
+"cy": 0.106,
+"share": 0.077,
+"main": false
+},
+{
+"f": "img/h/gingerbread-5.webp",
+"x": 75.933,
+"y": 45.297,
+"w": 16.133,
+"h": 27.218,
+"cx": 0.344,
+"cy": 0.076,
+"share": 0.067,
+"main": false
+}
+],
+"src": [
+1500,
+1499
+]
+},
+"matcha": {
+"ar": 1.0,
+"layers": [
+{
+"f": "img/h/matcha-0.webp",
+"x": 10.34,
+"y": 44.897,
+"w": 85.123,
+"h": 50.7,
+"cx": 0.019,
+"cy": 0.194,
+"share": 0.752,
+"main": true
+},
+{
+"f": "img/h/matcha-1.webp",
+"x": 12.875,
+"y": 8.739,
+"w": 31.087,
+"h": 30.02,
+"cx": -0.197,
+"cy": -0.241,
+"share": 0.145,
+"main": false
+},
+{
+"f": "img/h/matcha-2.webp",
+"x": 49.433,
+"y": 14.343,
+"w": 35.023,
+"h": 27.952,
+"cx": 0.2,
+"cy": -0.187,
+"share": 0.103,
+"main": false
+}
+],
+"src": [
+1499,
+1499
+]
+},
+"raspberry": {
+"ar": 1.0007,
+"layers": [
+{
+"f": "img/h/raspberry-0.webp",
+"x": 23.4,
+"y": 27.952,
+"w": 65.4,
+"h": 67.779,
+"cx": 0.048,
+"cy": 0.115,
+"share": 0.739,
+"main": true
+},
+{
+"f": "img/h/raspberry-1.webp",
+"x": 10.0,
+"y": 10.874,
+"w": 25.0,
+"h": 24.149,
+"cx": -0.276,
+"cy": -0.267,
+"share": 0.111,
+"main": false
+},
+{
+"f": "img/h/raspberry-2.webp",
+"x": 14.0,
+"y": 52.435,
+"w": 18.533,
+"h": 17.412,
+"cx": -0.275,
+"cy": 0.111,
+"share": 0.057,
+"main": false
+},
+{
+"f": "img/h/raspberry-3.webp",
+"x": 67.4,
+"y": 13.542,
+"w": 15.0,
+"h": 14.276,
+"cx": 0.249,
+"cy": -0.296,
+"share": 0.039,
+"main": false
+},
+{
+"f": "img/h/raspberry-4.webp",
+"x": 48.267,
+"y": 9.606,
+"w": 12.867,
+"h": 12.675,
+"cx": 0.047,
+"cy": -0.342,
+"share": 0.031,
+"main": false
+},
+{
+"f": "img/h/raspberry-5.webp",
+"x": 70.467,
+"y": 75.384,
+"w": 12.067,
+"h": 17.545,
+"cx": 0.269,
+"cy": 0.312,
+"share": 0.023,
+"main": false
+}
+],
+"src": [
+1500,
+1499
+]
+},
+"coconut": {
+"ar": 1.0007,
+"layers": [
+{
+"f": "img/h/coconut-0.webp",
+"x": 11.867,
+"y": 12.608,
+"w": 78.333,
+"h": 83.122,
+"cx": 0.005,
+"cy": 0.1,
+"share": 0.888,
+"main": true
+},
+{
+"f": "img/h/coconut-1.webp",
+"x": 65.533,
+"y": 12.608,
+"w": 25.133,
+"h": 27.952,
+"cx": 0.277,
+"cy": -0.259,
+"share": 0.097,
+"main": false
+},
+{
+"f": "img/h/coconut-2.webp",
+"x": 69.2,
+"y": 34.957,
+"w": 6.667,
+"h": 6.538,
+"cx": 0.225,
+"cy": -0.118,
+"share": 0.008,
+"main": false
+},
+{
+"f": "img/h/coconut-3.webp",
+"x": 21.2,
+"y": 34.69,
+"w": 8.2,
+"h": 11.074,
+"cx": -0.239,
+"cy": -0.078,
+"share": 0.008,
+"main": false
+}
+],
+"src": [
+1500,
+1499
+]
+},
+"caramel": {
+"ar": 1.0,
+"layers": [
+{
+"f": "img/h/caramel-0.webp",
+"x": 7.538,
+"y": 18.279,
+"w": 88.859,
+"h": 73.182,
+"cx": -0.028,
+"cy": 0.115,
+"share": 0.814,
+"main": true
+},
+{
+"f": "img/h/caramel-1.webp",
+"x": 50.767,
+"y": 6.071,
+"w": 34.49,
+"h": 31.755,
+"cx": 0.18,
+"cy": -0.281,
+"share": 0.186,
+"main": false
+}
+],
+"src": [
+1499,
+1499
+]
+},
+"blackberry": {
+"ar": 1.0007,
+"layers": [
+{
+"f": "img/h/blackberry-0.webp",
+"x": 15.333,
+"y": 27.952,
+"w": 73.0,
+"h": 67.779,
+"cx": -0.0,
+"cy": 0.133,
+"share": 0.775,
+"main": true
+},
+{
+"f": "img/h/blackberry-1.webp",
+"x": 58.6,
+"y": 8.606,
+"w": 15.867,
+"h": 23.816,
+"cx": 0.167,
+"cy": -0.275,
+"share": 0.063,
+"main": false
+},
+{
+"f": "img/h/blackberry-2.webp",
+"x": 17.0,
+"y": 18.412,
+"w": 14.667,
+"h": 21.014,
+"cx": -0.259,
+"cy": -0.199,
+"share": 0.055,
+"main": false
+},
+{
+"f": "img/h/blackberry-3.webp",
+"x": 3.667,
+"y": 43.029,
+"w": 19.0,
+"h": 14.009,
+"cx": -0.354,
+"cy": -0.001,
+"share": 0.044,
+"main": false
+},
+{
+"f": "img/h/blackberry-4.webp",
+"x": 39.667,
+"y": 6.871,
+"w": 10.933,
+"h": 16.011,
+"cx": -0.047,
+"cy": -0.365,
+"share": 0.03,
+"main": false
+},
+{
+"f": "img/h/blackberry-5.webp",
+"x": 72.933,
+"y": 76.318,
+"w": 13.333,
+"h": 15.877,
+"cx": 0.292,
+"cy": 0.304,
+"share": 0.017,
+"main": false
+},
+{
+"f": "img/h/blackberry-6.webp",
+"x": 72.733,
+"y": 34.156,
+"w": 12.467,
+"h": 8.005,
+"cx": 0.301,
+"cy": -0.12,
+"share": 0.016,
+"main": false
+}
+],
+"src": [
+1500,
+1499
+]
+},
+"cat-wash": {
+"ar": 1.0007,
+"layers": [
+{
+"f": "img/h/cat-wash-0.webp",
+"x": 16.867,
+"y": 8.072,
+"w": 68.0,
+"h": 85.123,
+"cx": -0.033,
+"cy": 0.028,
+"share": 0.916,
+"main": true
+},
+{
+"f": "img/h/cat-wash-1.webp",
+"x": 63.8,
+"y": 17.078,
+"w": 18.467,
+"h": 24.616,
+"cx": 0.243,
+"cy": -0.212,
+"share": 0.084,
+"main": false
+}
+],
+"src": [
+1500,
+1499
+]
+},
+"cat-scrub": {
+"ar": 1.0,
+"layers": [
+{
+"f": "img/h/cat-scrub-0.webp",
+"x": 0.2,
+"y": 7.272,
+"w": 93.596,
+"h": 87.725,
+"cx": -0.028,
+"cy": 0.074,
+"share": 0.95,
+"main": true
+},
+{
+"f": "img/h/cat-scrub-1.webp",
+"x": 63.776,
+"y": 15.677,
+"w": 16.211,
+"h": 17.211,
+"cx": 0.219,
+"cy": -0.257,
+"share": 0.05,
+"main": false
+}
+],
+"src": [
+1499,
+1499
+]
+},
+"cat-melt": {
+"ar": 1.0007,
+"layers": [
+{
+"f": "img/h/cat-melt-0.webp",
+"x": 16.067,
+"y": 21.548,
+"w": 67.6,
+"h": 74.183,
+"cx": -0.016,
+"cy": 0.109,
+"share": 0.856,
+"main": true
+},
+{
+"f": "img/h/cat-melt-1.webp",
+"x": 69.133,
+"y": 16.611,
+"w": 19.333,
+"h": 19.079,
+"cx": 0.288,
+"cy": -0.239,
+"share": 0.077,
+"main": false
+},
+{
+"f": "img/h/cat-melt-2.webp",
+"x": 9.6,
+"y": 44.83,
+"w": 13.0,
+"h": 12.675,
+"cx": -0.34,
+"cy": 0.011,
+"share": 0.034,
+"main": false
+},
+{
+"f": "img/h/cat-melt-3.webp",
+"x": 46.333,
+"y": 10.274,
+"w": 12.6,
+"h": 12.608,
+"cx": 0.026,
+"cy": -0.335,
+"share": 0.033,
+"main": false
+}
+],
+"src": [
+1500,
+1499
+]
+}
+},
+"img": {
+"gingerbread-body-scrub|full": [
+"img/p/gingerbread-body-scrub-full.webp",
+453,
+520
+],
+"gingerbread-body-scrub|jar": [
+"img/p/gingerbread-body-scrub-jar.webp",
+169,
+220
+],
+"christmas-cookies-body-scrub|full": [
+"img/p/christmas-cookies-body-scrub-full.webp",
+471,
+520
+],
+"christmas-cookies-body-scrub|jar": [
+"img/p/christmas-cookies-body-scrub-jar.webp",
+220,
+198
+],
+"candy-cane-body-scrub|full": [
+"img/p/candy-cane-body-scrub-full.webp",
+462,
+520
+],
+"candy-cane-body-scrub|jar": [
+"img/p/candy-cane-body-scrub-jar.webp",
+153,
+220
+],
+"pumpkin-spice-latte-brown-sugar-scrub|full": [
+"img/p/pumpkin-spice-latte-brown-sugar-scrub-full.webp",
+515,
+520
+],
+"pumpkin-spice-latte-brown-sugar-scrub|jar": [
+"img/p/pumpkin-spice-latte-brown-sugar-scrub-jar.webp",
+220,
+192
+],
+"chewy-body-scrub-salted-caramel|full": [
+"img/p/chewy-body-scrub-salted-caramel-full.webp",
+520,
+500
+],
+"chewy-body-scrub-salted-caramel|jar": [
+"img/p/chewy-body-scrub-salted-caramel-jar.webp",
+220,
+178
+],
+"matcha-mojito-body-scrub-refreshing|full": [
+"img/p/matcha-mojito-body-scrub-refreshing-full.webp",
+510,
+520
+],
+"matcha-mojito-body-scrub-refreshing|jar": [
+"img/p/matcha-mojito-body-scrub-refreshing-jar.webp",
+220,
+121
+],
+"raspberry-body-scrub-renewing|full": [
+"img/p/raspberry-body-scrub-renewing-full.webp",
+476,
+520
+],
+"raspberry-body-scrub-renewing|jar": [
+"img/p/raspberry-body-scrub-renewing-jar.webp",
+216,
+220
+],
+"coconut-body-scrub-hydrating|full": [
+"img/p/coconut-body-scrub-hydrating-full.webp",
+493,
+520
+],
+"coconut-body-scrub-hydrating|jar": [
+"img/p/coconut-body-scrub-hydrating-jar.webp",
+212,
+220
+],
+"blackberry-body-scrub-polishing|full": [
+"img/p/blackberry-body-scrub-polishing-full.webp",
+496,
+520
+],
+"blackberry-body-scrub-polishing|jar": [
+"img/p/blackberry-body-scrub-polishing-jar.webp",
+220,
+198
+],
+"mango-body-scrub-repairing|full": [
+"img/p/mango-body-scrub-repairing-full.webp",
+457,
+520
+],
+"mango-body-scrub-repairing|jar": [
+"img/p/mango-body-scrub-repairing-jar.webp",
+197,
+220
+],
+"silky-soft-choco-n-raspberry-shea-body-scrub|full": [
+"img/p/silky-soft-choco-n-raspberry-shea-body-scrub-full.webp",
+335,
+520
+],
+"silky-soft-choco-n-raspberry-shea-body-scrub|jar": [
+"img/p/silky-soft-choco-n-raspberry-shea-body-scrub-jar.webp",
+142,
+220
+],
+"body-dry-scrub-delicate-exfoliating-avocado-gentle-chia|full": [
+"img/p/body-dry-scrub-delicate-exfoliating-avocado-gentle-chia-full.webp",
+520,
+518
+],
+"body-dry-scrub-delicate-exfoliating-avocado-gentle-chia|jar": [
+"img/p/body-dry-scrub-delicate-exfoliating-avocado-gentle-chia-jar.webp",
+220,
+209
+],
+"pineapple-brown-sugar-body-scrub-energizing|full": [
+"img/p/pineapple-brown-sugar-body-scrub-energizing-full.webp",
+520,
+487
+],
+"pineapple-brown-sugar-body-scrub-energizing|jar": [
+"img/p/pineapple-brown-sugar-body-scrub-energizing-jar.webp",
+220,
+205
+],
+"awakening-coffee-toffee-sugar-body-scrub-green-coffee-sugar|full": [
+"img/p/awakening-coffee-toffee-sugar-body-scrub-green-coffee-sugar-full.webp",
+470,
+520
+],
+"awakening-coffee-toffee-sugar-body-scrub-green-coffee-sugar|jar": [
+"img/p/awakening-coffee-toffee-sugar-body-scrub-green-coffee-sugar-jar.webp",
+220,
+171
+],
+"papaya-body-scrub-renovating|full": [
+"img/p/papaya-body-scrub-renovating-full.webp",
+459,
+520
+],
+"papaya-body-scrub-renovating|jar": [
+"img/p/papaya-body-scrub-renovating-jar.webp",
+195,
+220
+],
+"cinnamon-honey-body-scrub-rejuvenating|full": [
+"img/p/cinnamon-honey-body-scrub-rejuvenating-full.webp",
+474,
+520
+],
+"cinnamon-honey-body-scrub-rejuvenating|jar": [
+"img/p/cinnamon-honey-body-scrub-rejuvenating-jar.webp",
+212,
+220
+],
+"melon-care-collagen-boost-shea-sugar-body-scrub|full": [
+"img/p/melon-care-collagen-boost-shea-sugar-body-scrub-full.webp",
+517,
+520
+],
+"melon-care-collagen-boost-shea-sugar-body-scrub|jar": [
+"img/p/melon-care-collagen-boost-shea-sugar-body-scrub-jar.webp",
+220,
+146
+],
+"coffee-body-scrub-softening|full": [
+"img/p/coffee-body-scrub-softening-full.webp",
+520,
+517
+],
+"coffee-body-scrub-softening|jar": [
+"img/p/coffee-body-scrub-softening-jar.webp",
+181,
+220
+],
+"cherry-lime-sugar-body-scrub-softening|full": [
+"img/p/cherry-lime-sugar-body-scrub-softening-full.webp",
+447,
+520
+],
+"cherry-lime-sugar-body-scrub-softening|jar": [
+"img/p/cherry-lime-sugar-body-scrub-softening-jar.webp",
+220,
+133
+],
+"ultra-smooth-pistachio-cocoa-butter-sugar-body-scrub-pistachio-fudge|full": [
+"img/p/ultra-smooth-pistachio-cocoa-butter-sugar-body-scrub-pistachio-fudge-full.webp",
+465,
+520
+],
+"ultra-smooth-pistachio-cocoa-butter-sugar-body-scrub-pistachio-fudge|jar": [
+"img/p/ultra-smooth-pistachio-cocoa-butter-sugar-body-scrub-pistachio-fudge-jar.webp",
+195,
+220
+],
+"coconut-orange-anti-cellulite-sea-salt-body-scrub|full": [
+"img/p/coconut-orange-anti-cellulite-sea-salt-body-scrub-full.webp",
+462,
+520
+],
+"coconut-orange-anti-cellulite-sea-salt-body-scrub|jar": [
+"img/p/coconut-orange-anti-cellulite-sea-salt-body-scrub-jar.webp",
+217,
+220
+],
+"firming-body-polish-rose-salt|full": [
+"img/p/firming-body-polish-rose-salt-full.webp",
+520,
+484
+],
+"firming-body-polish-rose-salt|jar": [
+"img/p/firming-body-polish-rose-salt-jar.webp",
+220,
+201
+],
+"blackcurrant-eucalyptus-sugar-body-scrub|full": [
+"img/p/blackcurrant-eucalyptus-sugar-body-scrub-full.webp",
+520,
+467
+],
+"blackcurrant-eucalyptus-sugar-body-scrub|jar": [
+"img/p/blackcurrant-eucalyptus-sugar-body-scrub-jar.webp",
+220,
+194
+],
+"mint-cucumber-salt-body-scrub-exfoliating|full": [
+"img/p/mint-cucumber-salt-body-scrub-exfoliating-full.webp",
+518,
+520
+],
+"mint-cucumber-salt-body-scrub-exfoliating|jar": [
+"img/p/mint-cucumber-salt-body-scrub-exfoliating-jar.webp",
+220,
+144
+],
+"orange-body-scrub-toning|full": [
+"img/p/orange-body-scrub-toning-full.webp",
+492,
+520
+],
+"orange-body-scrub-toning|jar": [
+"img/p/orange-body-scrub-toning-jar.webp",
+220,
+212
+],
+"watermelon-peach-body-scrub-hydrating|full": [
+"img/p/watermelon-peach-body-scrub-hydrating-full.webp",
+495,
+520
+],
+"watermelon-peach-body-scrub-hydrating|jar": [
+"img/p/watermelon-peach-body-scrub-hydrating-jar.webp",
+220,
+154
+],
+"crazy-exfoliating-slime-body-scrub-250-ml|full": [
+"img/p/crazy-exfoliating-slime-body-scrub-250-ml-full.webp",
+520,
+448
+],
+"crazy-exfoliating-slime-body-scrub-250-ml|jar": [
+"img/p/crazy-exfoliating-slime-body-scrub-250-ml-jar.webp",
+220,
+201
+],
+"hydrating-shower-gel-bellini-please-watermelon-peach|full": [
+"img/p/hydrating-shower-gel-bellini-please-watermelon-peach-full.webp",
+416,
+520
+],
+"hydrating-shower-gel-bellini-please-watermelon-peach|jar": [
+"img/p/hydrating-shower-gel-bellini-please-watermelon-peach-jar.webp",
+157,
+220
+],
+"antioxidant-body-cream-matcha-basil|full": [
+"img/p/antioxidant-body-cream-matcha-basil-full.webp",
+482,
+520
+],
+"antioxidant-body-cream-matcha-basil|jar": [
+"img/p/antioxidant-body-cream-matcha-basil-jar.webp",
+220,
+215
+],
+"sense-boosting-shower-gel-sweet-raspberry|full": [
+"img/p/sense-boosting-shower-gel-sweet-raspberry-full.webp",
+388,
+520
+],
+"sense-boosting-shower-gel-sweet-raspberry|jar": [
+"img/p/sense-boosting-shower-gel-sweet-raspberry-jar.webp",
+164,
+220
+],
+"sense-boosting-body-mousse-sweet-raspberry|full": [
+"img/p/sense-boosting-body-mousse-sweet-raspberry-full.webp",
+520,
+507
+],
+"sense-boosting-body-mousse-sweet-raspberry|jar": [
+"img/p/sense-boosting-body-mousse-sweet-raspberry-jar.webp",
+215,
+220
+],
+"daily-care-shower-gel-coconut-and-shea|full": [
+"img/p/daily-care-shower-gel-coconut-and-shea-full.webp",
+157,
+520
+],
+"daily-care-shower-gel-coconut-and-shea|jar": [
+"img/p/daily-care-shower-gel-coconut-and-shea-jar.webp",
+58,
+220
+],
+"hydrating-body-mist-coconut-milk|full": [
+"img/p/hydrating-body-mist-coconut-milk-full.webp",
+500,
+520
+],
+"hydrating-body-mist-coconut-milk|jar": [
+"img/p/hydrating-body-mist-coconut-milk-jar.webp",
+180,
+220
+],
+"foam-body-wash-vanilla-whipped-cream|full": [
+"img/p/foam-body-wash-vanilla-whipped-cream-full.webp",
+475,
+520
+],
+"foam-body-wash-vanilla-whipped-cream|jar": [
+"img/p/foam-body-wash-vanilla-whipped-cream-jar.webp",
+201,
+220
+],
+"moisturizing-body-mousse-vanilla-orchid|full": [
+"img/p/moisturizing-body-mousse-vanilla-orchid-full.webp",
+468,
+520
+],
+"moisturizing-body-mousse-vanilla-orchid|jar": [
+"img/p/moisturizing-body-mousse-vanilla-orchid-jar.webp",
+202,
+220
+],
+"nurturing-body-cream-blueberry-blackberry|full": [
+"img/p/nurturing-body-cream-blueberry-blackberry-full.webp",
+480,
+520
+],
+"nurturing-body-cream-blueberry-blackberry|jar": [
+"img/p/nurturing-body-cream-blueberry-blackberry-jar.webp",
+206,
+220
+],
+"ho-ho-holiday-beauty-bundle|full": [
+"img/p/ho-ho-holiday-beauty-bundle-full.webp",
+520,
+511
+],
+"ho-ho-holiday-beauty-bundle|jar": [
+"img/p/ho-ho-holiday-beauty-bundle-jar.webp",
+220,
+216
+],
+"silky-milky-coconut-beauty-set|full": [
+"img/p/silky-milky-coconut-beauty-set-full.webp",
+474,
+520
+],
+"silky-milky-coconut-beauty-set|jar": [
+"img/p/silky-milky-coconut-beauty-set-jar.webp",
+201,
+220
+],
+"scruboholic-full-collection-beauty-set|full": [
+"img/p/scruboholic-full-collection-beauty-set-full.webp",
+330,
+454
+],
+"scruboholic-full-collection-beauty-set|jar": [
+"img/p/scruboholic-full-collection-beauty-set-jar.webp",
+160,
+220
+],
+"natural-beauty-24day-wellness-advent-calendar|full": [
+"img/p/natural-beauty-24day-wellness-advent-calendar-full.webp",
+520,
+435
+],
+"natural-beauty-24day-wellness-advent-calendar|jar": [
+"img/p/natural-beauty-24day-wellness-advent-calendar-jar.webp",
+220,
+184
+]
+}
+}
