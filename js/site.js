@@ -7,18 +7,24 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   // ---------- шапка ----------
-  var nav = $('#nav'), hero = $('.hero'), lastY = scrollY, navTick = false;
+  var nav = $('#nav'), hero = $('.hero'), lastY = scrollY, navTick = false, dPan = null;
   function navUpdate() {
     navTick = false; var y = scrollY, hh = hero ? hero.offsetHeight - 72 : 0;
-    nav.classList.toggle('is-solid', y > hh);
+    nav.classList.toggle('is-solid', y > hh || (dPan && !dPan.hidden));
     nav.classList.toggle('is-hidden', y > 300 && y > lastY + 4 && !document.body.classList.contains('lock'));
     if (y < lastY - 4 || y < 300) nav.classList.remove('is-hidden');
     lastY = y;
   }
   addEventListener('scroll', function () { if (!navTick) { navTick = true; requestAnimationFrame(navUpdate); } }, { passive: true });
   function heroInk(s) { nav.style.setProperty('--nav-ink', s.ink); nav.style.setProperty('--nav-acc', s.deep); }
-  if (OS.slides) heroInk(OS.slides[0]);
+  if (hero && OS.slides) heroInk(OS.slides[0]);
   document.addEventListener('os:slide', function (e) { heroInk(e.detail); });
+  // меню «Shop»
+  var dBtn = $('.drop__btn'); dPan = $('.drop__panel');
+  function drop(on) { if (!dBtn) return; dPan.hidden = !on; dBtn.setAttribute('aria-expanded', on); if (on) { nav.classList.add('is-solid'); if (!(window.Motion && Motion.soft)) dPan.animate([{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.22,.8,.26,1)' }); } else navUpdate(); }
+  if (dBtn) { dBtn.addEventListener('click', function (e) { e.stopPropagation(); drop(dPan.hidden); });
+    document.addEventListener('click', function (e) { if (!dPan.hidden && !e.target.closest('.drop')) drop(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dPan.hidden) { drop(false); dBtn.focus(); } }); }
   navUpdate();
   // фон из пятен не нужен, пока баннер закрывает экран
   var fx = $('.bgfx');
@@ -60,14 +66,14 @@
   }
   function add(hs, label) {
     hs.forEach(function (h) { var it = bag.filter(function (x) { return x.h === h; })[0]; if (it) it.q++; else bag.push({ h: h, q: 1 }); });
-    save(); toast(label ? 'Added ' + label.toLowerCase() + ': ' + hs.length + ' item' + (hs.length > 1 ? 's' : '') : 'Added ' + P[hs[0]].n);
+    save(); toast(label ? 'Added ' + label.toLowerCase() + ': ' + hs.length + ' item' + (hs.length > 1 ? 's' : '') : 'Added ' + (hs.length > 1 ? hs.length + ' × ' : '') + P[hs[0]].n);
     if (openEl && openEl.id === 'bag') renderBag();
   }
   function renderBag() {
     var ul = $('.drawer__list'), sum = 0;
     ul.innerHTML = bag.map(function (x) {
       var p = P[x.h]; sum += p.p * x.q;
-      return '<li><img src="' + p.i + '" alt=""><p>' + esc(p.n) + '<small>' + eur(p.p) + '</small></p><div class="qty" data-h="' + x.h + '"><button type="button" data-q="-1" aria-label="One less ' + esc(p.n) + '">' + I.minus + '</button><b>' + x.q + '</b><button type="button" data-q="1" aria-label="One more ' + esc(p.n) + '">' + I.plus + '</button></div></li>';
+      return '<li><img src="' + p.i + '" alt=""><p><a href="p/' + x.h + '.html">' + esc(p.n) + '</a><small>' + eur(p.p) + '</small></p><div class="qty" data-h="' + x.h + '"><button type="button" data-q="-1" aria-label="One less ' + esc(p.n) + '">' + I.minus + '</button><b>' + x.q + '</b><button type="button" data-q="1" aria-label="One more ' + esc(p.n) + '">' + I.plus + '</button></div></li>';
     }).join('');
     $('.drawer__empty').hidden = bag.length > 0; $('[data-sum]').textContent = eur(sum);
   }
@@ -89,7 +95,7 @@
   }
 
   // ---------- поиск ----------
-  var TYPE = { scrub: 'Body scrub', gel: 'Shower gel', cream: 'Body cream', mist: 'Body mist', gift: 'Gift set' };
+  var TYPE = OS.types || {};
   function renderSearch(q) {
     var t = q.toLowerCase().trim().split(/\s+/).filter(Boolean), out = [];
     Object.keys(P).forEach(function (h) {
@@ -97,7 +103,7 @@
       if (t.every(function (w) { return hay.indexOf(w) >= 0; })) out.push(h);
     });
     $('.search__list').innerHTML = out.slice(0, 12).map(function (h) {
-      var p = P[h]; return '<li><img src="' + p.i + '" alt=""><p>' + esc(p.n) + '<small>' + TYPE[p.t] + (p.c ? ' · ' + esc(p.c) : '') + ' · ' + eur(p.p) + '</small></p><button class="add" type="button" data-add="' + h + '" aria-label="Add ' + esc(p.n) + ' to bag">' + I.plus + 'Add</button></li>';
+      var p = P[h]; return '<li><img src="' + p.i + '" alt=""><p><a href="p/' + h + '.html">' + esc(p.n) + '</a><small>' + TYPE[p.t] + (p.c ? ' · ' + esc(p.c) : '') + ' · ' + eur(p.p) + '</small></p><button class="add" type="button" data-add="' + h + '" aria-label="Add ' + esc(p.n) + ' to bag">' + I.plus + 'Add</button></li>';
     }).join('') || '<li class="search__none">Nothing found. Try “sugar”, “salt”, “coconut” or “mist”.</li>';
   }
   var sIn = $('#search input'); if (sIn) sIn.addEventListener('input', function () { renderSearch(sIn.value); });
@@ -155,6 +161,20 @@
     msg.classList.toggle('is-ok', ok); msg.classList.toggle('is-err', !ok);
     msg.innerHTML = (ok ? I.check + 'Looks good. In the real store you would now be on the list; this concept sends nothing.' : I.x + 'Please check the email address.');
     if (!ok) m.focus();
+  });
+
+  // ---------- страница товара: количество и «в корзину» ----------
+  var buy = $('[data-buy]');
+  if (buy) {
+    var qi = buy.querySelector('input');
+    buy.addEventListener('click', function (e) { var b = e.target.closest('[data-q]'); if (b) qi.value = Math.max(1, Math.min(20, (+qi.value || 1) + (+b.getAttribute('data-q')))); });
+    buy.addEventListener('submit', function (e) { e.preventDefault(); var h = buy.getAttribute('data-buy'), n = +qi.value || 1, hs = []; while (n--) hs.push(h); add(hs, n === 0 && hs.length > 1 ? null : null); });
+  }
+  var cfm = $('.cform');
+  if (cfm) cfm.addEventListener('submit', function (e) {
+    e.preventDefault(); var m = cfm.querySelector('input'), t = cfm.querySelector('textarea'), msg = cfm.querySelector('.club__msg'), ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value.trim()) && t.value.trim().length > 4;
+    msg.classList.toggle('is-ok', ok); msg.classList.toggle('is-err', !ok);
+    msg.innerHTML = ok ? I.check + 'Looks good. The real store would send this; the concept sends nothing.' : I.x + 'Please add a valid email and a short message.';
   });
 
   // ---------- режим движения ----------

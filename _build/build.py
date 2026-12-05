@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LUCIDE = os.environ.get('LUCIDE', '/tmp/np/node_modules/lucide-static/icons')
 IMG = json.load(open(os.path.join(ROOT, '_build', 'images.json')))
 E = html.escape
-P = {h: v for h, v in P.items() if f'{h}|jar' in IMG['img']}   # без фото — не показываем
+P = {h: v for h, v in P.items() if f'{h}|big' in IMG['img']}   # без фото — не показываем
 
 def ico(name, cls='ico'):
     s = open(f'{LUCIDE}/{name}.svg').read()
@@ -18,6 +18,9 @@ def ico(name, cls='ico'):
 
 def eur(v): return '€%.2f' % v
 def name(h): return P[h][0]
+def purl(h): return f'p/{h}.html'
+def catof(h): return TYPES[P[h][1]][2]
+SHOPF = {k: f for k, f, *_ in SHOP}
 def short(h): return SHORT.get(h, P[h][0])
 def pimg(h, kind='full', cls='', lazy=True, alt=None):
     f, w, hh = IMG['img'][f'{h}|{kind}']
@@ -26,39 +29,48 @@ def pimg(h, kind='full', cls='', lazy=True, alt=None):
 TITLE = 'Body scrubs & body desserts, made in Tallinn | Organic Shop concept'
 DESC = 'Sugar and salt body scrubs that smell like dessert: gingerbread, raspberry, coconut, salted caramel. Find a scrub for dry, rough or dull skin and build a 3-step shower ritual.'
 
-def head():
+def head(title=TITLE, desc=DESC, ldj=None, path='', home=False, base=''):
     s0 = SLIDES[0]
-    return f'''<!DOCTYPE html>
+    pre = f'<link rel="preload" as="image" href="{IMG["hero"][s0["key"]]["layers"][0]["f"]}" fetchpriority="high">' if home else ''
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
+{f'<base href="{base}">' if base else ''}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{E(TITLE)}</title>
-<meta name="description" content="{E(DESC)}">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="{s0['bg']}">
-<meta property="og:type" content="website"><meta property="og:title" content="{E(TITLE)}"><meta property="og:description" content="{E(DESC)}">
+<link rel="canonical" href="{BASE}{path}">
+<meta name="theme-color" content="{s0['bg'] if home else '#FBF5EE'}">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{BASE}img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="{IMG['hero'][s0['key']]['layers'][0]['f']}" fetchpriority="high">
+{pre}
 <link rel="stylesheet" href="css/font.css">
 <link rel="stylesheet" href="css/style.css">
-<script type="application/ld+json">{json.dumps(ld(), ensure_ascii=False)}</script>
-</head>'''
+<script type="application/ld+json">{json.dumps(ldj if ldj is not None else ld(), ensure_ascii=False)}</script>
+</head>"""
 
-def nav():
-    links = [('#finder', 'Scrubs'), ('#menu', 'Menu'), ('#gifts', 'Gifts'), ('#guides', 'Guides'), ('#faq', 'FAQ')]
-    lk = ''.join(f'<a href="{u}">{t}</a>' for u, t in links)
-    return f'''<a class="skip" href="#main">Skip to content</a>
+def nav(path=''):
+    shelves = ''.join(f'<a href="{f}">{ico(ic, "ico-s")}<span><b>{E(n)}</b><small>{sum(1 for h in P if k == "all" or catof(h) == k)} products</small></span></a>' for k, f, n, _, _, ic, _, _ in SHOP[1:] + SHOP[:1])
+    needs = ''.join(f'<a href="body-scrubs.html?f={k}">{ico(ic, "ico-s")}{E(t)}</a>' for k, ic, t, _ in NEEDS)
+    links = [('index.html#finder', 'Scrub finder'), ('gift-sets.html', 'Gifts'), ('guides.html', 'Guides'), ('about.html', 'About'), ('help.html', 'Help')]
+    lk = ''.join(f'<a href="{u}"{" aria-current=\"page\"" if u == path else ""}>{t}</a>' for u, t in links)
+    return f"""<a class="skip" href="{path or 'index.html'}#main">Skip to content</a>
 <header class="nav" id="nav">
-  <a class="nav__logo" href="#top" aria-label="Organic Shop concept, back to top"><span class="nav__mark" aria-hidden="true"></span>organic shop</a>
-  <nav class="nav__links" aria-label="Main">{lk}</nav>
+  <a class="nav__logo" href="index.html" aria-label="Organic Shop concept, home"><span class="nav__mark" aria-hidden="true"></span>organic shop</a>
+  <nav class="nav__links" aria-label="Main">
+    <div class="drop"><button class="drop__btn" type="button" aria-expanded="false" aria-controls="shop-panel">Shop{ico('chevron-down', 'ico-x')}</button>
+      <div class="drop__panel" id="shop-panel" hidden><div class="drop__col"><p>By shelf</p>{shelves}</div><div class="drop__col drop__col--needs"><p>Scrubs by skin need</p>{needs}</div></div></div>
+    {lk}
+  </nav>
   <div class="nav__tools">
     <button class="nav__btn" type="button" data-open="search" aria-label="Search products">{ico('search', 'ico-n')}</button>
     <button class="nav__btn nav__bag" type="button" data-open="bag" aria-label="Bag, 0 items">{ico('shopping-bag', 'ico-n')}<b class="nav__count" data-count>0</b></button>
     <button class="nav__menu" type="button" data-open="menu" aria-expanded="false" aria-controls="m-menu"><span>Menu</span></button>
   </div>
-</header>'''
+</header>"""
 
 def style_vars(s, pre):
     return ';'.join(f'--{pre}-{k}:{s[k]}' for k in ('bg', 'halo', 'ink', 'wd', 'deep'))
@@ -138,8 +150,7 @@ def card(h):
     bt = {'sugar': ('candy', 'Sugar'), 'salt': ('waves', 'Salt'), 'other': ('layers', 'Slime')}.get(base)
     b = f'<span>{ico(bt[0], "ico-x")}{bt[1]}</span>' if bt else ''
     return f'''<li class="card" data-need="{need}" data-base="{base}">
-  <figure class="card__img">{pimg(h)}</figure>
-  <h3 class="card__name">{E(nm)}</h3>
+  <a class="card__link" href="{purl(h)}"><figure class="card__img">{pimg(h)}</figure><h3 class="card__name">{E(nm)}</h3></a>
   <p class="card__meta"><span>{ico('sparkles', 'ico-x')}{E(claim)}</span>{b}</p>
   <p class="card__buy"><b>{eur(price)}</b><button class="add" type="button" data-add="{h}" aria-label="Add {E(nm)} to bag">{ico('plus', 'ico-s')}Add</button></p>
 </li>'''
@@ -160,6 +171,7 @@ def finder():
   </form>
   <p class="finder__why" data-why='{E(json.dumps(why))}' aria-live="polite">{ico('info', 'ico-s')}<span>{E(why['dry'])}</span> <b data-found></b></p>
   <ul class="finder__grid">{''.join(card(h) for h in scrubs)}</ul>
+  <p class="sec__more"><a class="lnk" href="body-scrubs.html">All {len(scrubs)} body scrubs{ico('arrow-right', 'ico-s')}</a></p>
 </section>'''
 
 def cat(n, c):
@@ -199,13 +211,15 @@ def guides():
     return f'''<section class="sec guides" id="guides" data-tone="pink" aria-labelledby="guides-h">
   <div class="sec__head" data-reveal><h2 id="guides-h">Scrub school</h2><p class="lead">Short answers to the questions people actually search for: how often, sugar or salt, what comes after.</p></div>
   <div class="guides__grid">{arts}</div>
+  <p class="sec__more"><a class="lnk" href="guides.html">All guides on one page{ico('arrow-right', 'ico-s')}</a></p>
 </section>'''
 
 def gifts():
-    li = ''.join(f'''<li class="gift" data-reveal data-delay="{n * 80}"><figure>{pimg(h)}</figure><h3>{E(name(h))}</h3><p>{E(d)}</p><p class="card__buy"><b>{eur(P[h][2])}</b><button class="add add--light" type="button" data-add="{h}" aria-label="Add {E(name(h))} to bag">{ico('plus', 'ico-s')}Add</button></p></li>''' for n, (h, d) in enumerate(GIFTS) if h in P)
+    li = ''.join(f'''<li class="gift" data-reveal data-delay="{n * 80}"><a class="card__link" href="{purl(h)}"><figure>{pimg(h)}</figure><h3>{E(name(h))}</h3></a><p>{E(d)}</p><p class="card__buy"><b>{eur(P[h][2])}</b><button class="add add--light" type="button" data-add="{h}" aria-label="Add {E(name(h))} to bag">{ico('plus', 'ico-s')}Add</button></p></li>''' for n, (h, d) in enumerate(GIFTS) if h in P)
     return f'''<section class="sec gifts" id="gifts" data-tone="red" aria-labelledby="gifts-h">
   <div class="sec__head" data-reveal><h2 id="gifts-h">Gifts for December</h2><p class="lead">Boxes that look good under the tree and smell even better in the shower. Or gift the Christmas trio from the top of the page.</p></div>
   <ul class="gifts__list">{li}</ul>
+  <p class="sec__more"><a class="lnk lnk--light" href="gift-sets.html">All gift sets{ico('arrow-right', 'ico-s')}</a></p>
 </section>'''
 
 def about():
@@ -230,15 +244,16 @@ def club():
 </section>'''
 
 def footer():
-    return f'''<footer class="foot" data-tone="night">
+    shop = ''.join(f'<a href="{f}">{E(n)}</a>' for k, f, n, *_ in SHOP[1:] + SHOP[:1])
+    return f"""<footer class="foot" data-tone="night">
   <div class="foot__cols">
-    <div><h3>Shop</h3><a href="#finder">Body scrubs</a><a href="#top">Rituals</a><a href="#menu">Dessert menu</a><a href="#gifts">Gift sets</a></div>
-    <div><h3>Help</h3><a href="#guides">Scrub school</a><a href="#faq">FAQ</a><a href="#about">Made in Tallinn</a></div>
-    <div class="foot__note"><h3>About this page</h3><p>An unofficial design concept by Andrii, not the Organic Shop store. Checkout is off and forms send nothing. Product photos and names belong to Organic Shop; prices are taken from a catalogue copy and may differ.</p>
+    <div><h3>Shop</h3>{shop}</div>
+    <div><h3>Help</h3><a href="index.html#finder">Scrub finder</a><a href="guides.html">Scrub school</a><a href="help.html">FAQ, delivery & returns</a><a href="help.html#contact">Contact</a><a href="about.html">Made in Tallinn</a></div>
+    <div class="foot__note"><h3>About this site</h3><p>An unofficial design concept by Andrii, not the Organic Shop store. Checkout is off and forms send nothing. Product photos and names belong to Organic Shop; prices are taken from a catalogue copy and may differ.</p>
       <button class="lnk lnk--light" type="button" data-motion>{ico('sparkles', 'ico-s')}<span>Reduce motion</span></button></div>
   </div>
   <p class="foot__word" aria-hidden="true">organic shop</p>
-</footer>'''
+</footer>"""
 
 def overlays():
     return f'''<div class="toast" role="status" aria-live="polite" hidden></div>
@@ -254,7 +269,8 @@ def overlays():
   <ul class="search__list" aria-live="polite"></ul>
 </div>
 <nav class="mmenu" id="m-menu" aria-label="Menu" hidden>
-  <a href="#finder">Find your scrub</a><a href="#top">Rituals</a><a href="#menu">Dessert menu</a><a href="#gifts">Gifts</a><a href="#guides">Scrub school</a><a href="#faq">FAQ</a>
+  {''.join(f'<a href="{f}">{E(n)}</a>' for k, f, n, *_ in SHOP[1:])}
+  <div class="mmenu__sub"><a href="shop.html">All products</a><a href="index.html#finder">Scrub finder</a><a href="guides.html">Guides</a><a href="about.html">About</a><a href="help.html">Help</a></div>
 </nav>'''
 
 def ld():
@@ -275,34 +291,161 @@ def data_js():
     for s in SLIDES:
         slides.append(dict(key=s['key'], bg=s['bg'], halo=s['halo'], ink=s['ink'], wd=s['wd'], deep=s['deep'], panel=s['panel'][0], steps=len(s['panel'][2]), unit='jars' if s['key'] == 'gingerbread' else 'steps'))
     prods = {h: dict(n=short(h), t=v[1], p=v[2], c=v[5], i=IMG['img'][f'{h}|jar'][0]) for h, v in P.items()}
+    tl = {t: v[1] for t, v in TYPES.items()}
     icons = {k: ico(k, 'ico-s') for k in ('plus', 'minus', 'x', 'trash-2', 'check')}
-    return 'window.OS=' + json.dumps(dict(slides=slides, products=prods, icons=icons), ensure_ascii=False, separators=(',', ':')) + ';\n'
+    return 'window.OS=' + json.dumps(dict(slides=slides, products=prods, icons=icons, types=tl), ensure_ascii=False, separators=(',', ':')) + ';\n'
 
-def page():
-    return head() + f'''
-<body data-page="home">
-{nav()}
+def shell(body, path, page, title=TITLE, desc=DESC, ldj=None, base='', js=''):
+    home = page == 'home'
+    return head(title, desc, ldj, path, home, base) + f"""
+<body data-page="{page}">
+{nav(path)}
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="main">
-{hero()}
-{proof()}
-{finder()}
-{menu()}
-{guides()}
-{gifts()}
-{about()}
-{faq()}
-{club()}
+{body}
 </main>
 {footer()}
 {overlays()}
 <script src="js/data.js"></script>
 <script src="js/motion-core.js"></script>
-<script src="js/hero.js"></script>
+{'<script src="js/hero.js"></script>' if home else ''}
 <script src="js/site.js"></script>
+{js}
 </body>
 </html>
-'''
+"""
+
+def page():
+    return shell(hero() + proof() + finder() + menu() + guides() + gifts() + about() + faq() + club(), '', 'home')
+
+def crumbs(items):
+    li = ''.join(f'<li><a href="{u}">{E(t)}</a></li>' if u else f'<li aria-current="page">{E(t)}</li>' for t, u in items)
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{li}</ol></nav>'
+def crumbs_ld(items):
+    return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': t, **({'item': BASE + u} if u else {})} for i, (t, u) in enumerate(items)]}
+
+def pcard(h, f=''):
+    nm, typ, price, base, need, claim = P[h]; ic, tl = TYPES[typ][:2]
+    return f"""<li class="card" data-f="{f}" data-base="{base}" data-price="{price}" data-name="{E(nm)}">
+  <a class="card__link" href="{purl(h)}"><figure class="card__img">{pimg(h)}</figure><h3 class="card__name">{E(nm)}</h3></a>
+  <p class="card__meta"><span>{ico(ic, 'ico-x')}{E(tl)}</span>{f'<span>{ico("check", "ico-x")}{E(claim)}</span>' if claim else ''}</p>
+  <p class="card__buy"><b>{eur(price)}</b><button class="add" type="button" data-add="{h}" aria-label="Add {E(nm)} to bag">{ico('plus', 'ico-s')}Add</button></p>
+</li>"""
+
+def shop_page(c):
+    key, fn, nm, h1, intro, icn, seo, fq = c
+    hs = [h for h in P if key == 'all' or catof(h) == key]
+    hs.sort(key=lambda h: (list(TYPES).index(P[h][1]), 0))
+    tabs = ''.join(f'<a href="{f}"{" aria-current=\"page\"" if k == key else ""}>{ico(ic, "ico-s")}{E(n)}<small>{sum(1 for h in P if k == "all" or catof(h) == k)}</small></a>' for k, f, n, _, _, ic, _, _ in SHOP)
+    if key == 'scrubs': opts = [(k, ic, t) for k, ic, t, _ in NEEDS]; fv = lambda h: P[h][4]
+    elif key == 'all': opts = []; fv = lambda h: ''
+    else:
+        ts = [t for t in TYPES if any(P[h][1] == t for h in hs)]; opts = [(t, TYPES[t][0], TYPES[t][1]) for t in ts] if len(ts) > 1 else []; fv = lambda h: P[h][1]
+    chips = ''.join(f'<label class="opt"><input type="radio" name="f" value="{k}">{ico(ic, "ico-s")}<span>{E(t)}</span></label>' for k, ic, t in opts)
+    filt = f'<fieldset class="tools__f"><legend>{"Your skin feels" if key == "scrubs" else "Type"}</legend><div class="opts"><label class="opt is-on"><input type="radio" name="f" value="" checked>{ico("layers", "ico-s")}<span>All</span></label>{chips}</div></fieldset>' if opts else ''
+    lo = min(P[h][2] for h in hs)
+    seoh = ''.join(f'<p>{E(t)}</p>' for t in seo)
+    fqh = ''.join(f'<details><summary>{E(FAQ[i][0])}{ico("plus", "ico-s faq__ic")}</summary><p>{E(FAQ[i][1])}</p></details>' for i in fq)
+    cr = [('Home', 'index.html'), ('Shop', 'shop.html' if key != 'all' else None)] + ([(nm, None)] if key != 'all' else [])
+    body = f"""<section class="sec shop" data-tone="{'pink' if key in ('scrubs', 'gifts') else 'mint' if key in ('hair', 'face') else 'sky'}">
+  {crumbs(cr)}
+  <div class="shop__head"><h1>{E(h1)}</h1><p class="lead">{E(intro)}</p></div>
+  <nav class="shelves" aria-label="Shelves">{tabs}</nav>
+  <form class="tools" aria-label="Filter and sort">{filt}
+    <label class="tools__sort">{ico('list-ordered', 'ico-s')}<span>Sort</span><select name="sort"><option value="">Featured</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="az">Name: A to Z</option></select></label>
+  </form>
+  <p class="shop__count" aria-live="polite"><b data-n>{len(hs)}</b> products · from {eur(lo)}</p>
+  <ul class="grid" data-grid>{''.join(pcard(h, fv(h)) for h in hs)}</ul>
+  <p class="shop__none" hidden>{ico('info', 'ico-s')}Nothing on this shelf matches. Choose “All”.</p>
+</section>
+<section class="sec seo" data-tone="cream"><div class="seo__txt"><h2>{E('Choosing ' + nm.lower() if key != 'all' else 'New here?')}</h2>{seoh}<a class="lnk" href="guides.html">Read the guides{ico('arrow-right', 'ico-s')}</a></div>{f'<div class="faq__list">{fqh}</div>' if fqh else ''}</section>"""
+    ldj = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': h1, 'url': BASE + fn, 'description': intro}, crumbs_ld(cr),
+           {'@type': 'ItemList', 'numberOfItems': len(hs), 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': BASE + purl(h), 'name': P[h][0]} for i, h in enumerate(hs)]}]}
+    return shell(body, fn, 'shop', f'{h1}: {len(hs)} products from {eur(lo)} | Organic Shop concept', f'{intro} {seo[0]}'[:158], ldj, js='<script src="js/shop.js"></script>')
+
+def related(h):
+    tk = set(h.split('-')) & set(FLAV); typ = P[h][1]
+    same = [x for x in P if x != h and P[x][1] != typ and tk & set(x.split('-')) and P[x][1] != 'gift']
+    seen = set(); out = []
+    for x in same:
+        if P[x][1] not in seen: seen.add(P[x][1]); out.append(x)
+    return out[:3]
+
+def product_page(h):
+    nm, typ, price, base, need, claim = P[h]; ic, tl, ck, use, blurb = TYPES[typ]
+    cf, cn = SHOPF[ck], [c[2] for c in SHOP if c[0] == ck][0]
+    sl = [s for s in SLIDES if s['hero'] == h]; gd = dict(GIFTS).get(h)
+    lead = sl[0]['sub'] if sl else gd or blurb
+    tags = [(ic, tl)] + ([('check', claim)] if claim else []) + ([('candy', 'Sugar base')] if base == 'sugar' else [('waves', 'Salt base')] if base == 'salt' else [])
+    tg = ''.join(f'<li>{ico(i, "ico-s")}{E(t)}</li>' for i, t in tags)
+    rel = related(h); more = [x for x in P if x != h and catof(x) == ck and x not in rel][:4]
+    relh = f"""<section class="sec pr-rel" data-tone="mint"><div class="sec__head" data-reveal><h2>Make it a ritual</h2><p class="lead">Same flavour, next step. Wash, scrub, melt: each one makes the other work better.</p></div><ul class="grid grid--3">{''.join(pcard(x) for x in rel)}</ul></section>""" if rel else ''
+    cr = [('Home', 'index.html'), (cn, cf), (nm, None)]
+    body = f"""<section class="sec pr" data-tone="{'pink' if ck in ('scrubs', 'gifts') else 'mint' if ck in ('hair', 'face') else 'sky'}">
+  {crumbs(cr)}
+  <div class="pr__grid">
+    <figure class="pr__img" data-reveal>{pimg(h, 'big', lazy=False)}</figure>
+    <div class="pr__info">
+      <p class="pr__type">{ico(ic, 'ico-s')}{E(tl)}</p>
+      <h1>{E(nm)}</h1>
+      <p class="lead">{E(lead)}</p>
+      <ul class="pr__tags">{tg}</ul>
+      <form class="pr__buy" data-buy="{h}"><p class="pr__price">{eur(price)}</p>
+        <div class="qty qty--l"><button type="button" data-q="-1" aria-label="One less">{ico('minus', 'ico-s')}</button><input name="q" value="1" inputmode="numeric" aria-label="Quantity" readonly><button type="button" data-q="1" aria-label="One more">{ico('plus', 'ico-s')}</button></div>
+        <button class="btn btn--deep" type="submit">{ico('shopping-bag', 'ico-s')}Add to bag</button></form>
+      <ul class="pr__assure"><li>{ico('map-pin', 'ico-s')}Made in Tallinn, Estonia</li><li>{ico('package', 'ico-s')}Delivery cost shown before you pay</li><li>{ico('info', 'ico-s')}14-day EU right of withdrawal for unopened products</li></ul>
+      <div class="pr__acc">
+        <details open><summary>How to use{ico('plus', 'ico-s faq__ic')}</summary><p>{E(use)}</p></details>
+        <details><summary>What it is{ico('plus', 'ico-s faq__ic')}</summary><p>{E(blurb)}</p></details>
+        <details><summary>Ingredients{ico('plus', 'ico-s faq__ic')}</summary><p>The full ingredient list is printed on the pack. This concept does not reproduce it, so check the label before use, especially if your skin is reactive.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+{relh}
+<section class="sec pr-more" data-tone="cream"><div class="sec__head" data-reveal><h2>More {E(cn.lower())}</h2><a class="lnk" href="{cf}">See the whole shelf{ico('arrow-right', 'ico-s')}</a></div><ul class="grid">{''.join(pcard(x) for x in more)}</ul></section>"""
+    ldj = {'@context': 'https://schema.org', '@graph': [{'@type': 'Product', 'name': nm, 'category': tl, 'description': lead, 'image': BASE + IMG['img'][f'{h}|big'][0], 'brand': {'@type': 'Brand', 'name': 'Organic Shop'},
+            'offers': {'@type': 'Offer', 'price': f'{price:.2f}', 'priceCurrency': 'EUR', 'availability': 'https://schema.org/InStock', 'url': BASE + purl(h)}}, crumbs_ld(cr)]}
+    return shell(body, purl(h), 'product', f'{nm} | {tl} | Organic Shop concept', f'{nm}: {lead}'[:158], ldj, base='../')
+
+def guides_page():
+    nav_ = ''.join(f'<a href="guides.html#g{n}">{ico(ic, "ico-s")}{E(t)}</a>' for n, (ic, t, _) in enumerate(GUIDES))
+    arts = ''.join(f"""<article class="garticle" id="g{n}">{ico(ic)}<h2>{E(t)}</h2>{''.join(f'<p>{E(p)}</p>' for p in ps)}<a class="lnk" href="{'gift-sets.html' if n == 3 else 'index.html#top' if n == 2 else 'body-scrubs.html'}">{['Shop body scrubs', 'Shop sugar and salt scrubs', 'Build a ritual', 'Shop gift sets'][n]}{ico('arrow-right', 'ico-s')}</a></article>""" for n, (ic, t, ps) in enumerate(GUIDES))
+    cr = [('Home', 'index.html'), ('Guides', None)]
+    body = f"""<section class="sec gpage" data-tone="pink">{crumbs(cr)}<div class="shop__head"><h1>Scrub school</h1><p class="lead">Four short guides. Each one answers a question people actually ask before buying a scrub.</p></div>
+  <div class="gpage__grid"><nav class="gpage__nav" aria-label="Guides">{nav_}</nav><div>{arts}</div></div></section>"""
+    ldj = {'@context': 'https://schema.org', '@graph': [crumbs_ld(cr)] + [{'@type': 'Article', 'headline': t, 'articleBody': ' '.join(ps), 'author': {'@type': 'Organization', 'name': 'Organic Shop (concept)'}} for _, t, ps in GUIDES]}
+    return shell(body, 'guides.html', 'guides', 'Body scrub guides: how often, sugar or salt, the 3-step ritual | Organic Shop concept', 'How often to use a body scrub, sugar or salt, the three-step shower ritual and how to pick a scrub as a gift.', ldj)
+
+def about_page():
+    steps = [('droplets', 'Wash', 'A gel or foam clears the way.'), ('sparkles', 'Scrub', 'Sugar or salt lifts dry skin.'), ('hand-heart', 'Melt', 'A cream, mousse or mist keeps it soft.')]
+    st = ''.join(f'<li data-reveal data-delay="{n * 80}">{ico(ic)}<h3>{n + 1}. {t}</h3><p>{d}</p></li>' for n, (ic, t, d) in enumerate(steps))
+    cr = [('Home', 'index.html'), ('About', None)]
+    body = f"""<div class="apage">{crumbs(cr)}</div>{about().replace('<h2 id="about-h">', '<h1 id="about-h">').replace('</h2>', '</h1>', 1)}
+<section class="sec" data-tone="mint"><div class="sec__head" data-reveal><h2>One idea: the ritual</h2><p class="lead">The shop is organised around three steps instead of fifty categories, so you always know what comes next.</p></div><ul class="about__facts about__facts--3">{st}</ul>
+<p class="apage__cta"><a class="btn btn--deep" href="shop.html">{ico('shopping-bag', 'ico-s')}Go to the shop</a><a class="lnk" href="guides.html">Read the guides{ico('arrow-right', 'ico-s')}</a></p></section>"""
+    return shell(body, 'about.html', 'about', 'About Organic Shop: natural body care made in Tallinn | concept', 'Organic Shop makes sugar and salt scrubs, mousses and shower gels in Tallinn, Estonia, with COSMOS Natural and Vegan labels.', {'@context': 'https://schema.org', '@graph': [crumbs_ld(cr), ld()['@graph'][1]]})
+
+def help_page():
+    it = ''.join(f'<details{" open" if n == 0 else ""}><summary>{E(q)}{ico("plus", "ico-s faq__ic")}</summary><p>{E(a)}</p></details>' for n, (q, a) in enumerate(FAQ))
+    info = [('package', 'Delivery', 'Delivery options and their cost are shown in the bag before you pay. This concept has no checkout, so no order can be placed here.'),
+            ('info', 'Returns', 'In the EU you can withdraw from an online purchase within 14 days. Cosmetics must be unopened; the store confirms the details for your country.'),
+            ('badge-check', 'Certificates', 'COSMOS Natural and Vegan marks are printed on the labels of the products that carry them. Check the pack of the product you choose.')]
+    inf = ''.join(f'<li>{ico(ic)}<h3>{t}</h3><p>{d}</p></li>' for ic, t, d in info)
+    cr = [('Home', 'index.html'), ('Help', None)]
+    body = f"""<section class="sec hpage" data-tone="sky">{crumbs(cr)}<div class="shop__head"><h1>Help</h1><p class="lead">Delivery, returns and the questions people ask about scrubs.</p></div>
+  <ul class="about__facts about__facts--3">{inf}</ul></section>
+<section class="sec faq" data-tone="cream"><div class="sec__head"><h2>Questions about scrubs</h2><p class="lead">Still unsure which scrub? <a href="index.html#finder">Use the scrub finder</a>.</p></div><div class="faq__list">{it}</div></section>
+<section class="sec club" id="contact" data-tone="mint"><div><h2>Write to us</h2><p class="lead">A question about a product or an order? Leave a message.</p></div>
+  <form class="cform" novalidate><label for="c-mail">Email</label><input id="c-mail" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+  <label for="c-msg">Message</label><textarea id="c-msg" name="msg" rows="4" required></textarea>
+  <button class="btn btn--deep" type="submit">Send message</button><p class="club__msg" role="status">{ico('info', 'ico-x')}Concept: nothing is sent or stored.</p></form></section>"""
+    ldj = {'@context': 'https://schema.org', '@graph': [crumbs_ld(cr), ld()['@graph'][3]]}
+    return shell(body, 'help.html', 'help', 'Help: delivery, returns and scrub FAQ | Organic Shop concept', 'Delivery, returns and answers about body scrubs: how often, sugar or salt, vegan and COSMOS labels.', ldj)
+
+def page_404():
+    body = f"""<section class="sec p404" data-tone="pink"><h1>This jar is empty</h1><p class="lead">The page you wanted is not here. The shop is.</p><p class="apage__cta"><a class="btn btn--deep" href="shop.html">{ico('shopping-bag', 'ico-s')}Go to the shop</a><a class="lnk" href="index.html">Back to home{ico('arrow-right', 'ico-s')}</a></p></section>"""
+    return shell(body, '404.html', '404', 'Page not found | Organic Shop concept', 'Page not found.', {'@context': 'https://schema.org'}, base=BASE.replace('https://lgf5411.github.io', ''))
 
 def extras():
     from PIL import Image, ImageDraw, ImageFilter
@@ -347,9 +490,14 @@ def inline(page_name, out):
     open(out, 'w').write(src); print('inline', out, round(len(src) / 1e6, 2), 'MB')
 
 if __name__ == '__main__':
-    open(os.path.join(ROOT, 'css', 'font.css'), 'w').write(font_css())
-    open(os.path.join(ROOT, 'js', 'data.js'), 'w').write(data_js())
-    open(os.path.join(ROOT, 'index.html'), 'w').write(page())
+    W = lambda f, t: open(os.path.join(ROOT, f), 'w').write(t)
+    W('css/font.css', font_css()); W('js/data.js', data_js()); W('index.html', page())
+    pages = ['']
+    for c in SHOP: W(c[1], shop_page(c)); pages.append(c[1])
+    os.makedirs(os.path.join(ROOT, 'p'), exist_ok=True)
+    for h in P: W(purl(h), product_page(h)); pages.append(purl(h))
+    W('guides.html', guides_page()); W('about.html', about_page()); W('help.html', help_page()); W('404.html', page_404()); pages += ['guides.html', 'about.html', 'help.html']
     extras()
-    if '--inline' in sys.argv: inline('index.html', sys.argv[sys.argv.index('--inline') + 1])
-    print('ok')
+    W('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{BASE}{u}</loc></url>' for u in pages) + '</urlset>\n')
+    if '--inline' in sys.argv: inline(sys.argv[sys.argv.index('--inline') + 2] if len(sys.argv) > sys.argv.index('--inline') + 2 else 'index.html', sys.argv[sys.argv.index('--inline') + 1])
+    print('ok', len(pages), 'pages')

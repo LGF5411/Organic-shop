@@ -53,7 +53,7 @@ def thumb(handle, size, kind):
             m = ndimage.binary_dilation(lab == big, iterations=3); arr = np.array(im); arr[..., 3] = np.where(m, arr[..., 3], 0); im = Image.fromarray(arr, 'RGBA')
     im = im.crop(im.getbbox())
     im.thumbnail((size, size), Image.LANCZOS)
-    name = f'{handle}-{kind}.webp'; save(im, os.path.join(ROOT, 'img', 'p', name), 84)
+    name = f'{handle}-{kind}.webp'; save(im, os.path.join(ROOT, 'img', 'p', name), 80 if kind == 'big' else 84)
     return (f'img/p/{name}', im.width, im.height)
 
 if __name__ == '__main__':
@@ -66,6 +66,9 @@ if __name__ == '__main__':
         meta['hero'][s['key']] = old.get(s['key']) or layers(s['hero'], s['key'])
     for h, kinds in image_handles().items():
         for kind, size in kinds:
+            f0 = os.path.join(ROOT, 'img', 'p', f'{h}-{kind}.webp')
+            if os.path.exists(f0) and '--all' not in sys.argv:
+                w0, h0 = Image.open(f0).size; meta['img'][f'{h}|{kind}'] = (f'img/p/{h}-{kind}.webp', w0, h0); continue
             r = thumb(h, size, kind)
             if r: meta['img'][f'{h}|{kind}'] = r
             else: print('no image', h)

@@ -1,0 +1,71 @@
+silky-shine-shampoo-for-all-hair-types-frangipani-coconut|Silky Shine Shampoo Frangipani & Coconut|shampoo|3.59|All hair types
+strengthening-shampoo-algae-lemongrass|Strengthening Shampoo Algae & Lemongrass|shampoo|3.59|Strengthening
+revitalizing-shampoo-banana-jasmine|Revitalizing Shampoo Banana & Jasmine|shampoo|3.59|Normal hair
+repairing-shampoo-avocado-olive|Repairing Shampoo Avocado & Olive|shampoo|3.59|Damaged hair
+volumizing-shampoo-fig-rosehip|Volumizing Shampoo Fig & Rosehip|shampoo|3.59|Oily hair
+shining-shampoo-water-lily-amaranth|Shining Shampoo Water Lily & Amaranth|shampoo|3.59|Coloured hair
+moisturizing-shampoo-artichoke-broccoli|Moisturizing Shampoo Artichoke & Broccoli|shampoo|3.59|Dry hair
+luminous-glow-shampoo-for-normal-hair-orchid-mint|Luminous Glow Shampoo Orchid & Mint|shampoo|3.59|Normal hair
+volumizing-shampoo-for-oily-hair-fig-and-rosehip|Volumizing Shampoo Fig & Rosehip, large|shampoo|10.19|Oily hair
+revitalizing-shampoo-for-normal-hair-banana-jasmine|Revitalizing Shampoo Banana & Jasmine, large|shampoo|10.10|Normal hair
+shining-shampoo-for-colored-hair-water-lily-amaranth|Shining Shampoo Water Lily & Amaranth, large|shampoo|10.19|Coloured hair
+silky-shine-conditioner-for-all-hair-types-frangipani-coconut|Silky Shine Conditioner Frangipani & Coconut|conditioner|3.59|All hair types
+volumizing-conditioner-fig-rosehip|Volumizing Conditioner Fig & Rosehip|conditioner|3.59|Oily hair
+revitalizing-conditioner-banana-jasmine|Revitalizing Conditioner Banana & Jasmine|conditioner|3.59|Normal hair
+strengthening-conditioner-algae-lemongrass|Strengthening Conditioner Algae & Lemongrass|conditioner|3.59|Anti-hair loss
+repairing-conditioner-avocado-olive|Repairing Conditioner Avocado & Olive|conditioner|3.59|Damaged hair
+shining-conditioner-water-lily-amaranth|Shining Conditioner Water Lily & Amaranth|conditioner|3.59|Coloured hair
+moisturizing-conditioner-artichoke-broccoli|Moisturizing Conditioner Artichoke & Broccoli|conditioner|3.59|Dry hair
+luminous-glow-conditioner-for-normal-hair-orchid-mint|Luminous Glow Conditioner Orchid & Mint|conditioner|3.59|Normal hair
+moisturizing-leav-in-conditioner-artichoke-broccoli|Moisturizing Leave-In Conditioner Artichoke & Broccoli|leavein|3.59|Dry hair
+leave-in-colored-hair-water-lily-and-amaranth|Leave-In Conditioner Water Lily & Amaranth|leavein|3.40|Coloured hair
+frangipani-coconut-silky-shine-hair-mask|Silky Shine Hair Mask Frangipani & Coconut|hairmask|3.59|All hair types
+repairing-hair-mask-avocado-olive|Repairing Hair Mask Avocado & Olive|hairmask|3.59|Damaged hair
+volumizing-hair-mask-fig-rosehip|Volumizing Hair Mask Fig & Rosehip|hairmask|3.59|Oily hair
+revitalizing-hair-mask-banana-jasmine|Revitalizing Hair Mask Banana & Jasmine|hairmask|3.59|Normal hair
+volumizing-scalp-scrub-fig-rosehip|Volumizing Scalp Scrub Fig & Rosehip|scalp|3.40|Oily hair
+invigorating-body-cream-clementine-lemon|Invigorating Body Cream Clementine & Lemon|cream|4.90|Invigorating
+refreshing-body-mousse-juicy-mango|Refreshing Body Mousse Juicy Mango|cream|4.90|Refreshing
+ultra-soft-pistachio-fudge-body-mousse-pistachio-cocoa-butter|Pistachio Fudge Body Mousse|cream|4.90|Ultra soft
+nourishing-body-cream-lychee-5-oils|Nourishing Body Cream Lychee|cream|4.90|Nourishing
+tightening-body-cream|Tightening Body Cream Camellia|cream|4.90|Tightening
+strawberry-coconut-smoothie-body-souffle-creamy-hydrating|Strawberry Coconut Smoothie Body Souffle|cream|4.90|Hydrating
+almond-milk-banana-body-cream-softening|Almond Milk & Banana Body Cream|cream|4.90|Softening
+body-mousse-angel-blue|Angel Blue Body Mousse Blueberry & Cotton|cream|4.90|Nourishing
+body-souffle-pumpkin-marshmallow|Pumpkin Marshmallow Body Souffle|cream|4.90|Smoothing
+mango-pango-soft-milky-moisture-lotion|Mango Pango Soft & Milky Moisture Lotion|cream|4.55|For kids
+body-shimmer-oil-rose-lychee|Body Shimmer Oil Rose & Lychee|mist|9.99|Shimmer
+refreshing-shower-gel-juicy-mango|Refreshing Shower Gel Juicy Mango|gel|3.89|Refreshing
+firming-shower-gel-lemon-macaron-lemon-mint|Firming Shower Gel Lemon Macaron|gel|3.89|Firming
+rinse-the-stress-away-body-wash|Rinse The Stress Away Body Wash|gel|4.29|Relaxing
+mind-skin-meditation-shower-oil|Mind & Skin Meditation Shower Oil|gel|6.20|Shower oil
+mood-enhancing-shower-gel-bubble-gum|Mood Enhancing Shower Gel Bubble Gum|gel|3.90|Mood enhancing
+softening-shower-gel-coconut-water|Softening Shower Gel Coconut Water|gel|4.10|Softening
+velvet-skin-shower-spell-body-wash|Velvet Skin Shower Spell Body Wash|gel|3.89|Velvet skin
+mango-pango-tender-sleep-baby-bath-foam|Mango Pango Tender Sleep Baby Bath Foam|gel|4.55|For kids
+os-mango-pango-ultra-delicate-hair-body-wash|Mango Pango Ultra Delicate Hair & Body Wash|gel|5.09|For kids
+sweet-strawberry-liquid-soap|Sweet Strawberry Liquid Soap|handsoap|3.99|Vitamin C
+gentle-hand-wash-lavender-serenity|Gentle Hand Wash Lavender Serenity|handsoap|3.69|Gentle
+nourishing-hand-wash-lemon-macaron|Nourishing Hand Wash Lemon Macaron|handsoap|3.69|Nourishing
+nourishing-hand-soap-rose-peach|Nourishing Hand Soap Rose & Peach|handsoap|4.25|Nourishing
+acne-clay-mask|Acne Salicylic Acid Clay Mask|facemask|4.69|Blemish-prone skin
+instant-smoothness-exfoliating-face-gommage|Instant Smoothness Exfoliating Face Gommage|facemask|4.69|Exfoliating
+exfoliating-face-gommage-for-all-skin-types-aloe-avocado|Exfoliating Face Gommage Avocado & Aloe|facemask|3.85|All skin types
+kiwi-face-mask|Kiwi Face Gommage Vitamin Freshness|facemask|3.30|Freshness
+papaya-face-mask|Papaya Face Gommage Enzyme Renew|facemask|3.30|Renewing
+blackberry-clay-mask|Blackberry Clay Face Mask Age Defence|facemask|3.30|Age defence
+back-cherry-clay-mask|Black Cherry Clay Face Mask Shine Bright|facemask|3.30|Brightening
+avocado-clay-mask|Avocado Clay Face Mask Deep Hydration|facemask|3.30|Hydrating
+dragon-druit-face-mask|Dragon Fruit Face Gommage Rich Glow|facemask|3.30|Glow
+blue-marine-clay-mask|Blue Marine Clay Face Mask Cooling Effect|facemask|3.30|Cooling
+deep-hydration-face-mask-aloe-avocado|Deep Hydration Face Mask Avocado & Aloe|facemask|3.85|Hydrating
+calming-face-tonic-for-all-skin-types-aloe-avocado|Calming Face Tonic Avocado & Aloe|facecare|4.80|Calming
+gentle-cleansing-gel-for-all-skin-types-aloe-avocado|Gentle Cleansing Gel Avocado & Aloe|facecare|4.40|Cleansing
+soothing-face-mist-for-all-skin-types-aloe-avocado|Soothing Face Mist Avocado & Aloe|facecare|4.40|Soothing
+anti-puffiness-eye-cream-for-all-skin-types|Anti-Puffiness Eye Cream Avocado & Aloe|facecare|5.89|Eye care
+light-daily-face-cream-for-all-skin-types-aloe-avocado|Light Daily Face Cream Avocado & Aloe|facecare|5.55|Daily care
+acne-pore-cleanser|Acne Deep Pore Gel Cleanser|facecare|5.95|Blemish-prone skin
+acne-spot-toner|Acne Spot Control Clearing Toner|facecare|5.95|Blemish-prone skin
+acne-sos-treatment|Acne SOS Anti-Pimple Treatment|facecare|5.60|Blemish-prone skin
+wicked-halloween-apple-cadabra-body-care-set-3-pcs|Wicked Halloween Apple-Cadabra Body Care Set|gift|9.35|3 pieces
+unicorn-magic-unicorntastic-body-care-duo|Unicorn Magic Unicorntastic Body Care Duo|gift|9.35|Duo
